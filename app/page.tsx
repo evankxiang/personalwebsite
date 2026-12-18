@@ -52,8 +52,7 @@ export default function Home() {
           </p>
           <p>
             Feel free to check out my{" "}
-            <a href="/scioly">SciOly tests</a>,{" "}
-            read my <a href="/blog">blog</a>, or see my{" "}
+            <a href="/scioly">SciOly tests</a> or see my{" "}
             <a href="/cv">resume</a>!
           </p>
         </div>
