@@ -3,7 +3,7 @@ import Header from "./components/Header";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Evan Xiang",
+  title: "ekx",
   description: "Personal website of Evan Xiang",
 };
 
