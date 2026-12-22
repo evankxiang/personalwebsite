@@ -28,7 +28,7 @@ export default function Projects() {
 
   return (
     <>
-      <h1 className="page-title">Projects</h1>
+      <h1 className="sr-only">Projects</h1>
       <div className="projects-grid">
         {projects.map((project, idx) => (
           <div key={idx} className="project-card">

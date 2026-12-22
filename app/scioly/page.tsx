@@ -180,7 +180,7 @@ export default function SciOly() {
 
   return (
     <>
-      <h1 className="page-title">SciOly</h1>
+      <h1 className="sr-only">SciOly</h1>
 
       <section className="scioly-section">
         <p className="scioly-intro">

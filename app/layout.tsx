@@ -1,22 +1,6 @@
 import type { Metadata } from "next";
-import { Spectral, Space_Mono } from "next/font/google";
 import Header from "./components/Header";
 import "./globals.css";
-
-const spectral = Spectral({
-  variable: "--font-spectral",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-});
-
-const spaceMono = Space_Mono({
-  variable: "--font-space-mono",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "700"],
-});
 
 export const metadata: Metadata = {
   title: "Evan Xiang",
@@ -29,17 +13,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${spectral.variable} ${spaceMono.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function () {
                 try {
+                  var font = new URLSearchParams(location.search).get("font");
+                  if (font === "palatino" || font === "mono") {
+                    document.documentElement.dataset.font = font;
+                  }
                   var stored = localStorage.getItem("theme");
                   var theme = stored === "dark" || stored === "light"
                     ? stored
@@ -51,7 +35,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={spectral.className}>
+      <body>
         <div className="site-container">
           <Header />
           <main className="page-content">{children}</main>
