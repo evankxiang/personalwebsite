@@ -16,9 +16,9 @@ export default function Header() {
   };
 
   const navLinks = [
+    { href: "/blog", label: "blog" },
     { href: "/projects", label: "projects" },
     { href: "/scioly", label: "scioly" },
-    { href: "/cv", label: "resume" },
   ];
 
   const Title = pathname === "/" ? "h1" : "div";
