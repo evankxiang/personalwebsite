@@ -512,3 +512,47 @@ a:hover {
     max-width: 200px;
   }
 }
+
+/* ---------- Backdrop: one decorative layer behind the untouched column ---------- */
+body {
+  position: relative;
+  min-height: 100vh;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.site-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Clickable creatures: invisible buttons over the drawing, above the page but empty everywhere else. */
+.backdrop-hits {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.backdrop-hits button {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.backdrop-hits button:focus-visible {
+  outline: 2px solid var(--accent);
+}

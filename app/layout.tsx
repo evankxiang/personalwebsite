@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Backdrop from "./components/Backdrop";
 import Header from "./components/Header";
 import "./globals.css";
 
@@ -36,6 +37,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <Backdrop />
         <div className="site-container">
           <Header />
           <main className="page-content">{children}</main>
