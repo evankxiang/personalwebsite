@@ -3,9 +3,13 @@ import Backdrop from "./components/Backdrop";
 import Header from "./components/Header";
 import "./globals.css";
 
+const description = "Hi! I’m Evan Xiang, an MIT undergraduate studying computer science, biology, and math.";
+
 export const metadata: Metadata = {
   title: "ekx",
-  description: "Personal website of Evan Xiang",
+  description,
+  openGraph: { title: "ekx", description },
+  twitter: { card: "summary", title: "ekx", description },
 };
 
 export default function RootLayout({
