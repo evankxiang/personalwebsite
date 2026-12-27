@@ -430,53 +430,166 @@ a:hover {
 }
 
 /* ---------- Blog ---------- */
-.blog-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.blog {
+  max-width: 40rem;
+  margin: clamp(1rem, 4vw, 2.5rem) auto 0;
 }
 
-.blog-entry {
-  margin-bottom: 1.5rem;
+.blog h1 {
+  margin-bottom: .45em;
+  text-wrap: balance;
 }
 
-.blog-date,
-.blog-post-date {
-  font-size: 0.9375rem;
+.blog-entry, .essay footer {
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.draft-label {
+  display: block;
+  color: var(--accent);
+  font: .82rem var(--mono);
+  letter-spacing: .05em;
+  margin-bottom: .7rem;
+}
+
+.blog-entry h2 {
+  margin: 0 0 .5rem;
+  font: 1.65rem/1.22 var(--serif);
+  text-wrap: balance;
+}
+
+.blog-entry h2 a {
+  color: var(--text);
+  text-decoration-color: var(--rule);
+}
+
+.blog-entry h2 a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.blog-entry p, .essay figcaption, .essay footer {
   color: var(--muted);
 }
 
-.blog-title {
-  font-size: 1.2rem;
-  font-weight: 500;
-  line-height: 1.3;
+.essay {
+  --accent: #407b17;
+  --accent-hover: #28520a;
+  max-width: 43rem;
+  font: clamp(1.15rem, 2.5vw, 1.25rem)/1.42 var(--serif);
 }
 
-.blog-post-header {
-  margin-bottom: 2rem;
+[data-theme="dark"] .essay {
+  --accent: #a3cd81;
+  --accent-hover: #c2e6a7;
 }
 
-.blog-post-title {
-  margin-bottom: 0.3em;
+.essay h1 {
+  font-size: clamp(2rem, 5vw, 2.7rem);
+  line-height: 1.1;
 }
 
-.blog-post-body p {
-  margin-bottom: 1.3em;
-}
-
-.blog-quote {
-  margin: 1.75rem 0 2rem;
-  padding-left: 1.25rem;
+.essay figure {
+  margin: 1.7em 0;
+  padding-left: 1em;
   border-left: 2px solid var(--rule);
+}
+
+.essay blockquote {
   font-style: italic;
 }
 
-.blog-quote-author {
-  display: block;
-  margin-top: 0.5rem;
-  font-style: normal;
-  color: var(--muted);
+.essay figcaption, .essay footer, .note-preview {
+  font: 1rem/1.55 var(--body);
 }
+
+.essay footer ol {
+  list-style: decimal;
+  margin: 0 0 2rem 1.4em;
+}
+
+.essay [id] {
+  scroll-margin-top: 30vh;
+}
+
+.essay :target {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.essay p {
+  position: relative;
+}
+
+.footnote sup a {
+  padding: .4em .15em;
+  text-decoration: none;
+  font: .8rem var(--serif);
+}
+
+.margin-note, .margin-ref {
+  display: none;
+}
+
+/* Keep the note's static vertical position on the line of its reference. */
+@media (min-width: 64rem) {
+  .site-container:has(.essay) {
+    max-width: 68rem;
+  }
+
+  .essay {
+    width: calc(100% - 20rem);
+    margin-inline: 0;
+  }
+
+  .inline-ref, .essay footer ol, .note-preview {
+    display: none;
+  }
+
+  .margin-ref {
+    display: inline;
+  }
+
+  .margin-note {
+    display: inline;
+    position: absolute;
+    left: calc(100% + 4.5rem);
+    width: 15.5rem;
+    padding-top: .3em;
+    color: var(--muted);
+    font: 1rem/1.32 var(--serif);
+  }
+
+  .margin-note a {
+    position: absolute;
+    right: 100%;
+    padding-right: .35em;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .footnote:hover .margin-note a {
+    color: var(--accent);
+  }
+}
+
+.note-preview {
+  position: absolute;
+  left: 0;
+  width: min(100%, 26rem);
+  z-index: 1;
+  max-height: 43vh;
+  overflow: auto;
+  padding: 1rem 1.2rem;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--accent);
+  box-shadow: 0 6px 24px #0002;
+}
+
+.note-preview.above { transform: translateY(-100%); }
+.note-preview.below { transform: translateY(1.3em); }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 680px) {
