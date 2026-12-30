@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 
-export default function Footnote({ number, text }: { number: number; text: string }) {
+export default function Footnote({ number, text }: { number: number; text: ReactNode }) {
   const marker = useRef<HTMLAnchorElement>(null);
   const [placement, setPlacement] = useState<"above" | "below" | null>(null);
 

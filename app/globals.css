@@ -505,8 +505,59 @@ a:hover {
   font: 1rem/1.55 var(--body);
 }
 
-.essay footer ol {
+.essay h2 {
+  font: 1.45em/1.2 var(--serif);
+  margin: 1.6em 0 .6em;
+}
+
+.essay :is(h3, h4, h5, h6) {
+  font-weight: 600;
+  margin: 1.4em 0 .4em;
+}
+
+.essay ol {
   list-style: decimal;
+  padding-left: 2.2em;
+  margin: 0 0 1.2em;
+}
+
+.essay :is(li ul, li ol, li p, blockquote p:last-child) {
+  margin-bottom: 0;
+}
+
+.essay hr {
+  margin: 2em 0;
+  border-color: var(--rule);
+}
+
+.essay :is(code, pre) {
+  font-family: var(--mono);
+  font-size: .85em;
+}
+
+.essay pre {
+  margin: 0 0 1.2em;
+  padding: .9em 1.1em;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+}
+
+.essay pre code {
+  font-size: 1em;
+}
+
+.essay table {
+  margin: 0 0 1.2em;
+}
+
+.essay :is(th, td) {
+  padding: .3em 1em .3em 0;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+
+.essay footer ol {
+  padding: 0;
   margin: 0 0 2rem 1.4em;
 }
 
