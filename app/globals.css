@@ -525,6 +525,11 @@ a:hover {
   margin-bottom: 0;
 }
 
+.essay img {
+  max-width: min(100%, 26rem);
+  margin-inline: auto;
+}
+
 .essay hr {
   margin: 2em 0;
   border-color: var(--rule);
