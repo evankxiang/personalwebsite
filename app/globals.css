@@ -583,13 +583,14 @@ a:hover {
   display: none;
 }
 
-/* Keep the note's static vertical position on the line of its reference. */
+/* A note starts on the line of its reference, or below the note before it. */
 @media (min-width: 64rem) {
   .site-container:has(.essay) {
     max-width: 68rem;
   }
 
   .essay {
+    display: flow-root; /* makes room for a long last note */
     width: calc(100% - 20rem);
     margin-inline: 0;
   }
@@ -603,16 +604,18 @@ a:hover {
   }
 
   .margin-note {
-    display: inline;
-    position: absolute;
-    left: calc(100% + 4.5rem);
+    display: block;
+    position: relative;
+    float: right;
+    clear: right;
     width: 15.5rem;
+    margin: 0 -20rem 1rem 4.5rem; /* adds up to no width, so the text never wraps around it */
     padding-top: .3em;
     color: var(--muted);
     font: 1rem/1.32 var(--serif);
   }
 
-  .margin-note a {
+  .margin-note > a:first-child {
     position: absolute;
     right: 100%;
     padding-right: .35em;
@@ -620,7 +623,7 @@ a:hover {
     text-decoration: none;
   }
 
-  .footnote:hover .margin-note a {
+  .footnote:hover .margin-note > a:first-child {
     color: var(--accent);
   }
 }

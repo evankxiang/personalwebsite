@@ -19,6 +19,7 @@ A push to `main` puts them on the site.
 | `*italic*`, `**bold**` | *italic*, **bold** |
 | `# Section`, `### Smaller section` | headings |
 | `[words](https://example.com)` | a link |
+| `![what it shows](/blog/name.png)` on its own line | an image, kept in `public/blog` |
 | `> quote`, with a last line `> — name` | a quote and who said it |
 | `- item` or `1. item` | a list |
 | `text[^1]`, and `[^1]: the note` on its own line | a margin note |
